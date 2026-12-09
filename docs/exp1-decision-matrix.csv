@@ -1,0 +1,8 @@
+Criterion,Weight,Waterfall,Incremental,Spiral,Prototyping,Scrum
+Handles changing requirements,25,1,3,4,4,5
+Early working release,20,1,5,2,3,5
+Frequent user feedback,20,1,3,3,5,5
+Risk control,15,2,3,5,3,4
+Fits four-person team,10,4,5,2,4,5
+Documentation,10,5,4,4,2,3
+Weighted score,100,1.85,3.7,3.35,3.65,4.65
