@@ -41,7 +41,7 @@ function panel(title,html){
 }
 function fav(r){return get(camp.id+'-'+r.code)==='1'}
 function render(){
- $('school').textContent=camp.name;
+ $('school').textContent=camp.name;document.querySelector('.campus').title='Switch campus · '+camp.name;
  $('connect').hidden=!sample()||preview;
  $('serviceNote').hidden=sample()||!camp.notice;
  $('serviceNote').textContent=camp.notice?'Service notice · '+camp.notice:'';
