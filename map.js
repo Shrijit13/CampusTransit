@@ -60,7 +60,7 @@ function drawMap(){
  const sorted=routes.map((v,i)=>i).sort((i,j)=>Number(j===selected)-Number(i===selected));
  let occupied=[];
  for(const i of sorted){
- const route=routes[i],dim=selected!==null&&selected!==i,pts=route.stops.map(pos);
+ const route=routes[i],dim=(selected!==null&&selected!==i)||route.paused||($('accessible').checked&&!route.accessible),pts=route.stops.map(pos);
  const line=pts.map(p=>p.join(',')).join(' ')+' '+pts[0].join(',');
  const width=small?3.5:5;
  paths='<g opacity="'+(dim?.2:1)+'"><polyline points="'+line+'" stroke="white" stroke-width="'+(width+4)+'"/><polyline points="'+line+'" stroke="'+route.color+'" stroke-width="'+width+'"/></g>'+paths;
@@ -78,7 +78,7 @@ function drawMap(){
  }
  $('scene').innerHTML=base+'<svg class="art" width="100%" height="100%" fill="none" stroke-linejoin="round" stroke-linecap="round">'+paths+'</svg>'+labels+marks+'<div id="vehicles"></div>';
  positionBuses=()=>{$('vehicles').innerHTML=routes.map((r,i)=>{
- const s=statusOf(i);if(!s)return '';
+ const s=statusOf(i);if(!s||($('accessible').checked&&!r.accessible))return '';
  const [x,y]=pos(s.point);
  return '<button data-route="'+i+'" aria-label="'+esc(r.name)+' shuttle" class="marker '+(selected!==null&&selected!==i?'dim':'')+'" style="left:'+x+'px;top:'+y+'px;--c:'+r.color+'">'+icon('bus')+'</button>';
  }).join('')};

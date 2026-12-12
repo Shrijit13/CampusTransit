@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#1459e5"><meta name="description" content="Find a campus shuttle, check the next stop and carry your digital bus pass.">
 <title>CampusTransit · Shuttle tracker</title>
 <link rel="icon" href="./bus.svg"><link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./style.css?v=2">
-<script defer src="./logic.js?v=2"></script><script defer src="./map.js?v=2"></script><script defer src="./app.js?v=2"></script>
+<link rel="stylesheet" href="./style.css?v=3">
+<script defer src="./logic.js?v=3"></script><script defer src="./map.js?v=3"></script><script defer src="./app.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -26,20 +26,20 @@
 <aside>
 <div id="top"><div class="row"><h1>Shuttles</h1><span id="live"></span></div>
 <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search routes or stops" aria-label="Search routes or stops"></label>
-<div class="tabs"><button class="chosen" data-go="all">All routes</button><button data-go="saved"><i data-icon="star"></i>Saved</button></div></div>
-<div id="list"></div>
+<div class="tabs"><button class="chosen" data-go="all">All routes</button><button data-go="saved"><i data-icon="star"></i>Saved</button><label class="check access"><input type="checkbox" id="accessible">Step-free</label></div></div>
+<button id="serviceNote" data-go="notice" hidden></button><div id="list"></div>
 <div class="bottom"><button data-go="plan" class="primary wide"><i data-icon="way"></i>Plan a trip</button></div>
 </aside>
 <section aria-label="Shuttle map" id="map">
 <div id="scene"></div>
-<button id="demo" data-go="campus">Demo campus · Simulated GPS</button>
+<button id="connect" data-go="campus" hidden>Find your campus</button><button id="demo" data-go="campus">Demo campus · Simulated GPS</button>
 <div class="float"><button aria-label="Zoom in" data-go="plus">+</button><button aria-label="Zoom out" data-go="minus">−</button><button aria-label="Fit all stops" data-go="fit"><i data-icon="focus"></i></button></div>
 <div id="key"><span><b></b>Shuttle stop</span><span><i data-icon="bus"></i>Shuttle</span></div>
 <div id="attr"></div>
 <div id="pop" hidden></div>
 </section>
 </main>
-<dialog><div class="row"><h2></h2><button data-go="close" class="circle" aria-label="Close"><i data-icon="x"></i></button></div><div id="panel"></div><div id="err" role="alert"></div></dialog>
+<dialog aria-labelledby="panelTitle"><div class="row"><h2 id="panelTitle"></h2><button data-go="close" class="circle" aria-label="Close"><i data-icon="x"></i></button></div><div id="panel"></div><div id="err" role="alert"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <noscript>Turn on JavaScript to use CampusTransit.</noscript>
 </body></html>
