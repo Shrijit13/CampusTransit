@@ -48,3 +48,29 @@ function times(r,i=0){
  return out;
 }
 if(typeof module!=='undefined')module.exports={demo,distance,gpsStatus,simulate,trips,times,etaAt};
+function timetablePayload(c){
+ const routes=c.routes.map(r=>[r.code,r.name,r.minutes,r.start,r.end,r.stops.map(s=>[s.name,s.lat,s.lng])])
+ return JSON.stringify([c.name,c.zone,c.notice,routes])
+}
+function fromTimetable(raw){
+ if(raw.length>18000)throw Error('Timetable is too large.')
+ const [name,zone,notice,rows]=JSON.parse(raw)
+ const str=(s,n)=>typeof s==='string'&&s.length<=n
+ if(!str(name,65)||!str(zone,60)||!str(notice,300)||!Array.isArray(rows)||!rows.length||rows.length>40)throw Error('Invalid timetable.')
+ new Intl.DateTimeFormat('en',{timeZone:zone})
+ const routes=rows.map(([code,name,minutes,start,end,points],i)=>{
+ if(!str(code,5)||!(/^[A-Z0-9]+$/).test(code)||!str(name,45)||!Number.isInteger(minutes)||minutes<4||minutes>240||![start,end].every(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t))||start>=end||!Array.isArray(points)||points.length<2||points.length>50)throw Error('Invalid route.')
+ const stops=points.map(([name,lat,lng])=>{
+ if(!str(name,45)||!Number.isFinite(lat)||Math.abs(lat)>85||!Number.isFinite(lng)||Math.abs(lng)>180)throw Error('Invalid stop.')
+ return {name,lat,lng}
+ })
+ return {name,code,color:palette[i%palette.length],minutes,start,end,stops}
+ })
+ return {id:'snapshot',name,zone,notice,routes}
+}
+function nextScheduled(r,zone,now=new Date()){
+ const clock=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now)
+ const list=times(r),next=list.find(t=>t>=clock)
+ return next||'Tomorrow '+list[0]
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{fromTimetable,timetablePayload,nextScheduled})

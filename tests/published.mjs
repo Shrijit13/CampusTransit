@@ -1,8 +1,6 @@
 // Check the public demo only. No accounts or device permissions required.
 const urls = [
   'https://shrijit13.github.io/CampusTransit/',
-  'https://rawcdn.githack.com/Shrijit13/CampusTransit/8c36b5f8a095dd64d5e3c6a31ecca96876818ed6/public/index.html',
-  'https://raw.githack.com/Shrijit13/CampusTransit/main/public/index.html'
 ]
 const results = await Promise.all(urls.map(async url => {
   try {

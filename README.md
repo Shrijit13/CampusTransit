@@ -2,7 +2,7 @@
 
 A mobile-friendly campus shuttle tracker with a demo and separate college workspaces.
 
-[Open the demo](https://raw.githack.com/Shrijit13/CampusTransit/main/public/index.html) · [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FShrijit13%2FCampusTransit&project-name=campustransit&repository-name=campustransit-app&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D)
+[Open the demo](https://shrijit13.github.io/CampusTransit/) · [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FShrijit13%2FCampusTransit&project-name=campustransit&repository-name=campustransit-app&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D)
 
 ## Launch on Vercel
 
@@ -11,7 +11,11 @@ A mobile-friendly campus shuttle tracker with a demo and separate college worksp
 3. Use the default Other framework and public output directory. No build command is required. The API creates its three tables on first use. Use a separate database for this app.
 4. Open the deployment, select the campus menu and choose **Set up a shared campus**. Set the college name and time zone. Keep the administrator key in a password manager. There is no recovery by email. Share only the campus link or campus code with students.
 
-The static preview runs the fictional map and local draft editor. It cannot share data across devices. Keep personal information and credentials out of the preview. Each college should distribute its own link via official channels. A workspace name does not certify affiliation.
+## Share routes without a database
+
+On the [public app](https://shrijit13.github.io/CampusTransit/) open the campus selector, choose **Create campus timetable**, add a route and save. **Share timetable** creates a read-only link containing the schedule, stops and notice. Keep personal information out of these links. Riders can find nearby stops and plan trips. Send a fresh link after edits. Reopen your draft from the same browser to make changes. The demo GPS is simulated. Shared GPS and verified passes require the server deployment above.
+
+ Each college should distribute its own link via official channels. A workspace name does not certify affiliation.
 
 ## Operate a pilot
 

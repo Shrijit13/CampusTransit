@@ -22,7 +22,7 @@ const get=k=>{try{return localStorage.getItem('ct:'+k)||''}catch{return ''}};
 function save(k,v){try{localStorage.setItem('ct:'+k,v)}catch{showError('Storage is unavailable in this browser.')}}
 let camp=demo,selected=null,saved=false,timer,admin='',driver='',trip=null,offline=false;
 const start=Date.now();
-const sample=()=>camp.id==='demo',local=()=>camp.id==='local';
+const sample=()=>camp.id==='demo',snapshot=()=>camp.id==='snapshot',local=()=>camp.id==='local'||snapshot();
 const preview=location.hostname.endsWith('.githack.com')||location.hostname.endsWith('.github.io')||location.protocol==='file:';
 const statusOf=i=>sample()?simulate(camp.routes[i],i,(Date.now()-start)/1000):gpsStatus(camp.routes[i],Date.now());
 const btn=(go,t,cls='secondary')=>'<button type="button" class="'+cls+'" data-go="'+go+'">'+t+'</button>';
@@ -43,7 +43,7 @@ function fav(r){return get(camp.id+'-'+r.code)==='1'}
 function render(){
  $('school').textContent=camp.name;
  $('demo').hidden=!sample()&&!local()&&!offline;
- $('demo').textContent=offline?'Offline · Retrying':sample()?'Demo campus · Simulated GPS':'Draft campus · This device only';
+ $('demo').textContent=offline?'Offline · Retrying':sample()?'Demo campus · Simulated GPS':snapshot()?'Shared schedule · View only':'Draft campus · This device only';
  document.querySelector('.bell').classList.toggle('new',!!camp.notice&&get('notice'+camp.id)!==camp.notice);
  const q=$('query').value.trim().toLowerCase();
  let count=0;
@@ -52,7 +52,7 @@ function render(){
  const j=q?r.stops.findIndex(p=>p.name.toLowerCase().includes(q)):-1;
  if((saved&&!fav(r))||(q&&j<0&&!(r.name+' '+r.code).toLowerCase().includes(q)))return '';
  const index=j>=0?j:s?.next??0;
- return '<article class="card '+(i===selected?'on':'')+'" style="--c:'+r.color+'"><button class="body" data-route="'+i+'"><span class="line">'+tag(r)+'<strong>'+esc(r.name)+'</strong></span><span class="arrival"><span><small>'+(j>=0?'Matching stop':s?'Next stop':'First stop')+'</small>'+esc(r.stops[index].name)+'</span><span class="eta">'+eta(etaAt(r,s,index))+'</span></span><span class="meta">'+icon('clock')+'Every '+r.minutes+' min<em></em>'+(s?icon('users')+esc(s.load)+(s.load==='Full'?'':' crowd'):r.stops.length+' stops')+'</span></button><button class="circle save '+(fav(r)?'yes':'')+'" data-save="'+i+'" aria-label="Save '+esc(r.name)+'" aria-pressed="'+fav(r)+'">'+icon('star')+'</button></article>';
+ return '<article class="card '+(i===selected?'on':'')+'" style="--c:'+r.color+'"><button class="body" data-route="'+i+'"><span class="line">'+tag(r)+'<strong>'+esc(r.name)+'</strong></span><span class="arrival"><span><small>'+(j>=0?'Matching stop':s?'Next stop':'Next departure from')+'</small>'+esc(r.stops[index].name)+'</span><span class="eta">'+(s||j>=0?eta(etaAt(r,s,index)):nextScheduled(r,camp.zone))+'</span></span><span class="meta">'+icon('clock')+'Every '+r.minutes+' min<em></em>'+(s?icon('users')+esc(s.load)+(s.load==='Full'?'':' crowd'):r.stops.length+' stops')+'</span></button><button class="circle save '+(fav(r)?'yes':'')+'" data-save="'+i+'" aria-label="Save '+esc(r.name)+'" aria-pressed="'+fav(r)+'">'+icon('star')+'</button></article>';
  }).join('');
  if(trip){$('demo').hidden=false;$('demo').textContent='Sharing GPS · Manage trip'}
  $('live').textContent=count+' active';
@@ -83,7 +83,7 @@ function schedule(i=0,j=0){
 function stops(){return [...new Set(camp.routes.flatMap(r=>r.stops.map(p=>p.name)))].sort()}
 function planner(origin){
  const names=stops();if(!names.length)return panel('Plan a trip',note('Add a campus route to plan a trip.'));
- panel('Plan a trip',form('plan',choose('from','Board at',names)+choose('to','Get off at',names),'Find a ride')+'<div class="stack" id="results"></div>');
+ panel('Plan a trip',(!sample()?btn('nearest','Find nearest stop'):'')+form('plan',choose('from','Board at',names)+choose('to','Get off at',names),'Find a ride')+'<div class="stack" id="results"></div>');
  const a=dlg.querySelector('[name=from]'),b=dlg.querySelector('[name=to]');
  a.value=origin?names.indexOf(origin):0;b.value=(+a.value+1)%names.length;
 }
@@ -102,38 +102,40 @@ async function api(op,fields={}){
 async function switchTo(next){
  if(trip)throw Error('End GPS sharing before switching campuses.');
  camp=next;selected=null;offline=false;admin=driver='';saved=false;$('query').value='';
- save('active',camp.id);history.replaceState(null,'',location.pathname+(sample()||local()?'':'?campus='+camp.id));dlg.close();$('pop').hidden=true;
+ if(!snapshot()){save('active',camp.id);history.replaceState(null,'',location.pathname+(sample()||local()?'':'?campus='+camp.id))}dlg.close();$('pop').hidden=true;
  document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('chosen',i===0));fit();render()
 }
 function campusMenu(){
- panel('Choose a campus',info(camp.name,sample()?'Example service with simulated shuttles.':local()?'Draft saved in this browser.':'Campus code · '+camp.id)+
+ panel('Choose a campus',info(camp.name,sample()?'Example service with simulated shuttles.':snapshot()?'Shared copy. Check the date and routes with your transport office.':local()?'Draft saved in this browser.':'Campus code · '+camp.id)+
  (!sample()?btn('demo','Explore the demo campus'):'')+
- (!preview?form('join',input('id','Campus code','','maxlength="16" placeholder="From your transport office"'),'Join campus')+btn('create','Set up a shared campus'):'<div class="soft">This preview supports local drafts. Shared campuses and GPS require the <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FShrijit13%2FCampusTransit&project-name=campustransit&repository-name=campustransit-app&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D">Vercel deployment</a>.</div>')+
- (get('draft')?btn('draft','Open saved draft'):btn('makeDraft','Design a campus on this device'))+
+ (!preview?form('join',input('id','Campus code','','maxlength="16" placeholder="From your transport office"'),'Join campus')+btn('create','Set up a shared campus'):'<div class="soft">Create a timetable and share it by link. Live GPS and individual passes require the <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FShrijit13%2FCampusTransit&project-name=campustransit&repository-name=campustransit-app&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D">Vercel deployment</a>.</div>')+
+ (get('draft')?btn('draft','Open saved draft'):btn('makeDraft','Create campus timetable','primary'))+
  (!sample()?btn('account','Campus tools','primary'):''));
 }
 function account(){
- panel('Campus tools',info(camp.name,sample()?'Choose your campus to access staff and student tools.':local()?'Draft changes stay on this device.':'Use only a campus code supplied by your college.')+
+ panel('Campus tools',info(camp.name,sample()?'Choose your campus to access staff and student tools.':snapshot()?'This is a read-only timetable. Ask your office for an updated link if service changes.':local()?'Share a snapshot of your timetable with students.':'Use only a campus code supplied by your college.')+
  (trip?btn('driving','Manage GPS sharing','danger'):'')+btn('campus','Switch or set up campus','primary')+
- (!sample()?btn('admin',local()?'Manage draft routes':'Transport office'):'')+
+ (snapshot()?btn('snapshot','Share timetable'):!sample()?btn('admin',local()?'Manage draft routes':'Transport office'):'')+
  (!local()&&!sample()?btn('driver','Driver console')+btn('verify','Verify student pass')+btn('share','Share campus link')+btn('logout','Forget access on this device','danger'):'')+btn('notice','Service notices')+btn('about','About and privacy'));
 }
 function keyField(label='Access key'){return input('key',label,'','type="password" autocomplete="off" maxlength="64"')}
 function office(){
- panel(local()?'Draft routes':'Transport office',btn('add','Add route','primary')+camp.routes.map((r,i)=>'<div class="soft stack"><div class="line">'+tag(r)+'<b>'+esc(r.name)+'</b></div>'+btn('edit:'+i,'Edit stops and schedule')+(!local()?btn('rotate:'+i,'Create or replace driver key'):'')+btn('remove:'+i,'Remove route','danger')+'</div>').join('')+form('notice','<label>Service notice<textarea name="text" maxlength="300">'+esc(camp.notice)+'</textarea></label>','Update notice')+
+ panel(local()?'Draft routes':'Transport office',btn('add','Add route','primary')+(local()&&camp.routes.length?btn('snapshot','Share timetable'):'')+camp.routes.map((r,i)=>'<div class="soft stack"><div class="line">'+tag(r)+'<b>'+esc(r.name)+'</b></div>'+btn('edit:'+i,'Edit stops and schedule')+(!local()?btn('rotate:'+i,'Create or replace driver key'):'')+btn('remove:'+i,'Remove route','danger')+'</div>').join('')+form('notice','<label>Service notice<textarea name="text" maxlength="300">'+esc(camp.notice)+'</textarea></label>','Update notice')+
  (!local()?btn('issue','Issue pass')+btn('revoke','Revoke pass','danger')+btn('share','Share campus link'):''));
 }
 function editor(i){
  const r=camp.routes[i];
  panel(r?'Edit route':'New route',form('route',input('name','Route name',r?.name||'','maxlength="45"')+
  '<div class="row">'+input('code','Route code',r?.code||'','pattern="[A-Za-z0-9]{1,5}" maxlength="5" '+(r?'readonly':''))+input('minutes','Loop minutes',r?.minutes||20,'type="number" min="4" max="240"')+'</div><div class="row">'+input('start','Starts daily',r?.start||'07:00','type="time"')+input('end','Ends daily',r?.end||'22:00','type="time"')+'</div>'+
- '<label>Stops in travel order<textarea name="points" rows="5" required placeholder="Main Gate, 12.971, 79.158&#10;Library, 12.974, 79.160">'+esc(r?r.stops.map(p=>[p.name,p.lat,p.lng].join(', ')).join('\n'):'')+'</textarea></label>'+note('Enter one stop per line with its name, latitude and longitude. The last stop loops back to the first. Use identical names for transfers.')+
+ '<label>Stops in travel order<textarea name="points" rows="5" required placeholder="Main Gate, 12.971, 79.158&#10;Library, 12.974, 79.160">'+esc(r?r.stops.map(p=>[p.name,p.lat,p.lng].join(', ')).join('\n'):'')+'</textarea></label>'+btn('locateStop','Use my location for a stop')+note('Enter one stop per line with its name, latitude and longitude. The last stop loops back to the first. Use identical names for transfers.')+
  '<input type="hidden" name="idx" value="'+i+'">','Save route'));
 }
 function getRoute(f){
  const code=f.code.trim().toUpperCase(),old=camp.routes[+f.idx],points=f.points.trim().split(/\n/).map(row=>row.split(',').map(x=>x.trim()));
+ if(!f.name.trim())throw Error('Enter a route name.');
  if(!old&&camp.routes.some(r=>r.code===code))throw Error('That route code is already in use.');
  if(f.start>=f.end)throw Error('End time must be after start time.');
+ if(points.some(p=>p[0].length>45))throw Error('Stop names can be up to 45 characters.');
  if(points.length<2||points.length>50||points.some(p=>p.length!==3||p.some(s=>!s)||!Number.isFinite(+p[1])||!Number.isFinite(+p[2])||Math.abs(+p[1])>85||Math.abs(+p[2])>180))throw Error('Enter 2–50 stops with valid coordinates.');
  if(new Set(points.map(p=>p[0].toLowerCase())).size!==points.length)throw Error('Stop names must be unique.');
  return {name:f.name.trim(),code,color:old?.color||palette[camp.routes.length%palette.length],minutes:+f.minutes,start:f.start,end:f.end,stops:points.map(([name,lat,lng])=>({name,lat:+lat,lng:+lng}))}
@@ -218,6 +220,13 @@ async function act(action){
  case 'dismiss':$('pop').hidden=true;return;
  case 'plus':case 'minus':zoom=Math.max(-2,Math.min(6,zoom+(op==='plus'?1:-1)));dx=dy=0;return drawMap();
  case 'fit':return fit();
+ case 'nearest':{
+ if(!navigator.geolocation)throw Error('Location is unavailable.');
+ $('err').textContent='Finding your position…';
+ const p=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{timeout:15000}));
+ const point={lat:p.coords.latitude,lng:p.coords.longitude};
+ const nearest=camp.routes.flatMap(r=>r.stops).sort((a,b)=>distance(point,a)-distance(point,b))[0];
+ planner(nearest.name);$('results').textContent='Nearest stop · '+nearest.name+' · '+Math.round(distance(point,nearest))+' m in a straight line.';return}
  case 'schedule':return schedule();
  case 'times':return schedule(i);
  case 'plan':{
@@ -232,6 +241,23 @@ async function act(action){
  case 'makeDraft':case 'create':
  return panel(op==='create'?'Set up a campus':'Create a local draft',form(op,input('name','College name','','minlength="3" maxlength="65"')+input('zone','Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata')+note(op==='create'?'Only set up a campus you manage. Anyone with the campus code can see routes and active shuttle positions.':'Design routes and schedules in this browser. GPS sharing and real passes are disabled.'),'Create campus'));
  case 'admin':if(local()||admin)return office();return panel('Transport office',form('admin',keyField('Campus administrator key'),'Open dashboard'));
+ case 'locateStop':{
+ const area=dlg.querySelector('textarea[name=points]');
+ if(!navigator.geolocation)throw Error('Location is unavailable.');
+ $('err').textContent='Finding your position…';
+ const p=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000}));
+ const label='Stop '+(area.value.trim()?area.value.trim().split('\n').length+1:1);
+ area.value=(area.value.trim()?area.value.trim()+'\n':'')+label+', '+p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+ $('err').textContent='Rename the new stop and check the coordinates before saving.';
+ area.focus();return}
+ case 'snapshot':{
+ const raw=timetablePayload(camp);
+ fromTimetable(raw);
+ const link=location.origin+location.pathname+'#t='+encodeURIComponent(raw);
+ if(link.length>16000)throw Error('This schedule is too long for a link. Use a smaller set of routes or the shared campus service.');
+ return panel('Share timetable',note('Anyone with the link can read this copy of your routes and notice. Only include public stops. Send a new link after each change.')+'<input readonly id="secret" aria-label="Timetable link" value="'+esc(link)+'">'+btn('copy','Copy link','primary')+(navigator.share?btn('nativeShare','Share with another app'):''))
+ }
+ case 'nativeShare':return navigator.share({title:camp.name+' timetable',url:$('secret').value});
  case 'share':return panel('Share campus',info('Campus code',camp.id)+'<input aria-label="Campus link" readonly id="secret" value="'+esc(location.origin+location.pathname+'?campus='+camp.id)+'">'+btn('copy','Copy campus link','primary')+note('Anyone with the link can see routes and active shuttle positions.'));
  case 'copy':$('secret').select();try{await navigator.clipboard.writeText($('secret').value);$('err').textContent='Copied.'}catch{$('err').textContent='Select and copy this value.'}return;
  case 'notice':save('notice'+camp.id,camp.notice);render();return panel('Service notices',info(camp.name,camp.notice||'No service notices right now.'));
@@ -302,11 +328,13 @@ async function startApp(){
  bindMap();refresh();
  const id=new URLSearchParams(location.search).get('campus')||get('active');
  try{
- if(id==='local'&&get('draft'))await switchTo(JSON.parse(get('draft')));
+ if(location.hash.startsWith('#t=')){await switchTo(fromTimetable(decodeURIComponent(location.hash.slice(3))))}
+ else if(id==='local'&&get('draft'))await switchTo(JSON.parse(get('draft')));
  else if(id&&id!=='demo'&&!preview)await switchTo(await api('read',{id}));
  }catch(e){toast(e.message+' Showing demo.')}
  setInterval(()=>{if(!document.hidden){render();positionBuses()}},3000);
  setInterval(()=>{if(!document.hidden)sync()},15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 }
+window.addEventListener('hashchange',()=>{if(!trip&&location.hash.startsWith('#t='))location.reload()});
 startApp();

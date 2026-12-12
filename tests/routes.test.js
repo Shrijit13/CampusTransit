@@ -31,3 +31,14 @@ test('demo stays on a route over multiple laps',()=>{
  const s=simulate(r,i,t);assert.ok(r.stops[s.next]);assert.ok(Number.isFinite(s.point.x)&&Number.isFinite(s.point.y))
  }})
 })
+test('safe timetable sharing excludes GPS and staff keys',()=>{
+ const {timetablePayload,fromTimetable,nextScheduled}=require('../public/logic')
+ const data={name:'Campus',zone:'Asia/Kolkata',routes:[{...r,gps:{lat:23},key:'private'}],notice:'Hello'}
+ const encoded=timetablePayload(data)
+ assert.equal(encoded.includes('private'),false)
+ const copy=fromTimetable(encoded)
+ assert.equal(copy.routes[0].gps,undefined)
+ assert.equal(copy.routes[0].stops[0].name,'A')
+ assert.throws(()=>fromTimetable(encoded.replace('A1','<b>')))
+ assert.equal(nextScheduled(r,'Asia/Kolkata',new Date('2026-01-02T02:01:00Z')),'07:50')
+})
