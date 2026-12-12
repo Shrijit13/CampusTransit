@@ -42,3 +42,16 @@ test('safe timetable sharing excludes GPS and staff keys',()=>{
  assert.throws(()=>fromTimetable(encoded.replace('A1','<b>')))
  assert.equal(nextScheduled(r,'Asia/Kolkata',new Date('2026-01-02T02:01:00Z')),'07:50')
 })
+
+test('weekends, timezone boundaries, service pause and accessible snapshots',()=>{
+ const {nextScheduled,fromTimetable,timetablePayload}=require('../public/logic')
+ const bus={...r,days:[1,2,3,4,5],accessible:true}
+ assert.equal(nextScheduled(bus,'Asia/Kolkata',new Date('2026-01-02T18:32:00Z')),'Mon 07:30')
+ assert.equal(nextScheduled({...bus,paused:true},'UTC'),'Paused')
+ assert.deepEqual(trips([{...bus,paused:true}],'A','B'),[])
+ const copy=fromTimetable(timetablePayload({name:'School',zone:'UTC',notice:'',routes:[bus]}))
+ assert.deepEqual(copy.routes[0].days,bus.days)
+ assert.equal(copy.routes[0].accessible,true)
+ assert.throws(()=>route({...bus,days:[]}))
+ assert.throws(()=>route({...bus,days:[8]}))
+})

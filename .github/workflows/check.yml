@@ -8,7 +8,11 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 8
+    env:
+      DATABASE_URL: postgres://postgres:ci_only@localhost:5432/postgres
+      CT_LOCAL_DB: '1'
+      CAMPUS_SETUP_KEY: local-integration-tests-only-no-hosted-access
     services:
       postgres:
         image: postgres:16-alpine
@@ -25,12 +29,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install --ignore-scripts
+      - run: npm run build
       - run: npm test
-        env:
-          DATABASE_URL: postgres://postgres:ci_only@localhost:5432/postgres
-          CT_LOCAL_DB: '1'
       - run: |
           for file in public/*.js; do node --check "$file"; done
           npm install --no-save --ignore-scripts playwright
           npx playwright install chromium --with-deps
           node tests/browser.cjs
+          node tests/college.cjs
