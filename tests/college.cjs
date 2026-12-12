@@ -63,6 +63,7 @@ host.listen(0,'127.0.0.1',async()=>{
  await driver.getByText(/Position sent at/).waitFor()
  await rider.reload()
  await rider.locator('#school').filter({hasText:'College Pilot'}).waitFor()
+ assert.ok(await rider.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await rider.waitForSelector('.marker')
  await rider.check('#accessible')
  assert.equal(await rider.locator('.card').count(),1)
