@@ -31,7 +31,7 @@ host.listen(0,'127.0.0.1',async()=>{
  async function person(url,mobile=false){
  const p=await browser.newPage({viewport:{width:mobile?393:1366,height:844},permissions:['geolocation'],geolocation:{latitude:12.974,longitude:79.160}})
  p.setDefaultTimeout(9000)
- p.on('pageerror',e=>errors.push(e.message))
+ p.on('pageerror',e=>{console.error('Page error',e.message);errors.push(e.message)})
  p.on('response',r=>{if(r.status()>=400&&r.url().includes('/api/campus'))console.error('API error',r.status())})
  await p.route('https://tile.openstreetmap.org/**',route=>route.abort())
  await p.goto(url)
@@ -41,7 +41,7 @@ host.listen(0,'127.0.0.1',async()=>{
  const fill=(p,name,value)=>p.fill('[name="'+name+'"]',value)
  const submit=p=>p.locator('form button.primary').click()
  const office=await person(base)
- await go(office,'connect');await go(office,'create')
+ await office.getByRole('button',{name:'Find your campus'}).click();await go(office,'create')
  await fill(office,'setup',process.env.CAMPUS_SETUP_KEY);await fill(office,'name','College Pilot')
  await submit(office);await office.waitForSelector('#secret')
  const campusURL=office.url()
