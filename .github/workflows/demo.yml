@@ -1,0 +1,21 @@
+name: Check published demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tests/published.mjs', '.github/workflows/demo.yml']
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the HTML and all required assets
+        run: node tests/published.mjs
