@@ -1,0 +1,240 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 6948 >>
+stream
+BT /F1 17 Tf 40 795 Td (CampusTransit - Dependency network) Tj ET
+BT /F1 10 Tf 40 775 Td (Finish-to-start dependencies; calculated, not a ProjectLibre export.) Tj ET
+BT /F1 9 Tf 40 737 Td (1.1 Requirements) Tj ET
+BT /F1 8 Tf 247 737 Td (2.00 d) Tj ET
+BT /F1 9 Tf 40 713 Td (1.2 UI prototyping) Tj ET
+BT /F1 8 Tf 247 713 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 689 Td (1.3 Sprint planning and records) Tj ET
+BT /F1 8 Tf 247 689 Td (2.00 d) Tj ET
+BT /F1 9 Tf 40 665 Td (7.1 Database and hosting setup) Tj ET
+BT /F1 8 Tf 247 665 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 641 Td (5.2 User roles and access) Tj ET
+BT /F1 8 Tf 247 641 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 617 Td (5.1 Route and schedule control) Tj ET
+BT /F1 8 Tf 247 617 Td (4.00 d) Tj ET
+BT /F1 9 Tf 40 593 Td (2.1 Login and dashboard) Tj ET
+BT /F1 8 Tf 247 593 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 569 Td (2.2 Routes and stops) Tj ET
+BT /F1 8 Tf 247 569 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 545 Td (3.1 Trip management) Tj ET
+BT /F1 8 Tf 247 545 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 521 Td (3.2 GPS updates) Tj ET
+BT /F1 8 Tf 247 521 Td (5.17 d) Tj ET
+BT /F1 9 Tf 40 497 Td (3.3 Location validation) Tj ET
+BT /F1 8 Tf 247 497 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 473 Td (R1 Sprint 1 review) Tj ET
+BT /F1 8 Tf 247 473 Td (0.00 d) Tj ET
+BT /F1 9 Tf 40 449 Td (2.3 Shuttle map and ETA) Tj ET
+BT /F1 8 Tf 247 449 Td (4.33 d) Tj ET
+BT /F1 9 Tf 40 425 Td (4.3 Pass management) Tj ET
+BT /F1 8 Tf 247 425 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 401 Td (4.1 Digital bus pass) Tj ET
+BT /F1 8 Tf 247 401 Td (3.33 d) Tj ET
+BT /F1 9 Tf 40 377 Td (4.2 Pass verification) Tj ET
+BT /F1 8 Tf 247 377 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 353 Td (5.3 Shuttle notifications) Tj ET
+BT /F1 8 Tf 247 353 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 329 Td (R2 Sprint 2 review) Tj ET
+BT /F1 8 Tf 247 329 Td (0.00 d) Tj ET
+BT /F1 9 Tf 40 305 Td (6.1 Functional testing) Tj ET
+BT /F1 8 Tf 247 305 Td (4.00 d) Tj ET
+BT /F1 9 Tf 40 281 Td (6.2 Integration testing) Tj ET
+BT /F1 8 Tf 247 281 Td (3.17 d) Tj ET
+BT /F1 9 Tf 40 257 Td (6.3 Security and GPS testing) Tj ET
+BT /F1 8 Tf 247 257 Td (4.00 d) Tj ET
+BT /F1 9 Tf 40 233 Td (7.2 Deployment verification) Tj ET
+BT /F1 8 Tf 247 233 Td (3.00 d) Tj ET
+BT /F1 9 Tf 40 209 Td (7.3 Final documentation) Tj ET
+BT /F1 8 Tf 247 209 Td (2.17 d) Tj ET
+BT /F1 9 Tf 40 185 Td (R3 Sprint 3 review) Tj ET
+BT /F1 8 Tf 247 185 Td (0.00 d) Tj ET
+0.55 G 0.5 w
+338 735 m 353 735 l 353 711 l 338 711 l S
+0.55 G 0.5 w
+338 735 m 366 735 l 366 687 l 338 687 l S
+0 G 1.3 w
+338 735 m 379 735 l 379 663 l 338 663 l S
+0 G 1.3 w
+338 663 m 392 663 l 392 639 l 338 639 l S
+0.55 G 0.5 w
+338 663 m 405 663 l 405 615 l 338 615 l S
+0 G 1.3 w
+338 639 m 422 639 l 422 615 l 338 615 l S
+0.55 G 0.5 w
+338 711 m 418 711 l 418 591 l 338 591 l S
+0.55 G 0.5 w
+338 639 m 435 639 l 435 591 l 338 591 l S
+0.55 G 0.5 w
+338 591 m 431 591 l 431 567 l 338 567 l S
+0.55 G 0.5 w
+338 615 m 448 615 l 448 567 l 338 567 l S
+0.55 G 0.5 w
+338 639 m 444 639 l 444 543 l 338 543 l S
+0 G 1.3 w
+338 615 m 461 615 l 461 543 l 338 543 l S
+0 G 1.3 w
+338 543 m 457 543 l 457 519 l 338 519 l S
+0 G 1.3 w
+338 519 m 470 519 l 470 495 l 338 495 l S
+0.55 G 0.5 w
+338 687 m 483 687 l 483 471 l 338 471 l S
+0.55 G 0.5 w
+338 567 m 500 567 l 500 471 l 338 471 l S
+0 G 1.3 w
+338 495 m 517 495 l 517 471 l 338 471 l S
+0.55 G 0.5 w
+338 567 m 496 567 l 496 447 l 338 447 l S
+0 G 1.3 w
+338 495 m 513 495 l 513 447 l 338 447 l S
+0 G 1.3 w
+338 471 m 340 471 l 340 447 l 338 447 l S
+0.55 G 0.5 w
+338 639 m 509 639 l 509 423 l 338 423 l S
+0.55 G 0.5 w
+338 471 m 526 471 l 526 423 l 338 423 l S
+0.55 G 0.5 w
+338 591 m 522 591 l 522 399 l 338 399 l S
+0.55 G 0.5 w
+338 423 m 349 423 l 349 399 l 338 399 l S
+0 G 1.3 w
+338 447 m 366 447 l 366 399 l 338 399 l S
+0.55 G 0.5 w
+338 423 m 345 423 l 345 375 l 338 375 l S
+0.55 G 0.5 w
+338 495 m 358 495 l 358 351 l 338 351 l S
+0.55 G 0.5 w
+338 567 m 375 567 l 375 351 l 338 351 l S
+0.55 G 0.5 w
+338 471 m 392 471 l 392 351 l 338 351 l S
+0.55 G 0.5 w
+338 447 m 371 447 l 371 327 l 338 327 l S
+0 G 1.3 w
+338 399 m 388 399 l 388 327 l 338 327 l S
+0.55 G 0.5 w
+338 375 m 405 375 l 405 327 l 338 327 l S
+0.55 G 0.5 w
+338 351 m 422 351 l 422 327 l 338 327 l S
+0.55 G 0.5 w
+338 447 m 384 447 l 384 303 l 338 303 l S
+0 G 1.3 w
+338 399 m 401 399 l 401 303 l 338 303 l S
+0.55 G 0.5 w
+338 375 m 418 375 l 418 303 l 338 303 l S
+0.55 G 0.5 w
+338 351 m 435 351 l 435 303 l 338 303 l S
+0 G 1.3 w
+338 327 m 452 327 l 452 303 l 338 303 l S
+0 G 1.3 w
+338 303 m 397 303 l 397 279 l 338 279 l S
+0 G 1.3 w
+338 279 m 410 279 l 410 255 l 338 255 l S
+0 G 1.3 w
+338 255 m 423 255 l 423 231 l 338 231 l S
+0 G 1.3 w
+338 231 m 436 231 l 436 207 l 338 207 l S
+0 G 1.3 w
+338 207 m 449 207 l 449 183 l 338 183 l S
+1 g 302 727 36 16 re f
+0 g 0 G 0.7 w 302 727 36 16 re S
+BT /F1 9 Tf 309 732 Td (1.1) Tj ET
+1 g 302 703 36 16 re f
+0 g 0 G 0.7 w 302 703 36 16 re S
+BT /F1 9 Tf 309 708 Td (1.2) Tj ET
+1 g 302 679 36 16 re f
+0 g 0 G 0.7 w 302 679 36 16 re S
+BT /F1 9 Tf 309 684 Td (1.3) Tj ET
+1 g 302 655 36 16 re f
+0 g 0 G 0.7 w 302 655 36 16 re S
+BT /F1 9 Tf 309 660 Td (7.1) Tj ET
+1 g 302 631 36 16 re f
+0 g 0 G 0.7 w 302 631 36 16 re S
+BT /F1 9 Tf 309 636 Td (5.2) Tj ET
+1 g 302 607 36 16 re f
+0 g 0 G 0.7 w 302 607 36 16 re S
+BT /F1 9 Tf 309 612 Td (5.1) Tj ET
+1 g 302 583 36 16 re f
+0 g 0 G 0.7 w 302 583 36 16 re S
+BT /F1 9 Tf 309 588 Td (2.1) Tj ET
+1 g 302 559 36 16 re f
+0 g 0 G 0.7 w 302 559 36 16 re S
+BT /F1 9 Tf 309 564 Td (2.2) Tj ET
+1 g 302 535 36 16 re f
+0 g 0 G 0.7 w 302 535 36 16 re S
+BT /F1 9 Tf 309 540 Td (3.1) Tj ET
+1 g 302 511 36 16 re f
+0 g 0 G 0.7 w 302 511 36 16 re S
+BT /F1 9 Tf 309 516 Td (3.2) Tj ET
+1 g 302 487 36 16 re f
+0 g 0 G 0.7 w 302 487 36 16 re S
+BT /F1 9 Tf 309 492 Td (3.3) Tj ET
+1 g 302 463 36 16 re f
+0 g 0 G 0.7 w 302 463 36 16 re S
+BT /F1 9 Tf 309 468 Td (R1) Tj ET
+1 g 302 439 36 16 re f
+0 g 0 G 0.7 w 302 439 36 16 re S
+BT /F1 9 Tf 309 444 Td (2.3) Tj ET
+1 g 302 415 36 16 re f
+0 g 0 G 0.7 w 302 415 36 16 re S
+BT /F1 9 Tf 309 420 Td (4.3) Tj ET
+1 g 302 391 36 16 re f
+0 g 0 G 0.7 w 302 391 36 16 re S
+BT /F1 9 Tf 309 396 Td (4.1) Tj ET
+1 g 302 367 36 16 re f
+0 g 0 G 0.7 w 302 367 36 16 re S
+BT /F1 9 Tf 309 372 Td (4.2) Tj ET
+1 g 302 343 36 16 re f
+0 g 0 G 0.7 w 302 343 36 16 re S
+BT /F1 9 Tf 309 348 Td (5.3) Tj ET
+1 g 302 319 36 16 re f
+0 g 0 G 0.7 w 302 319 36 16 re S
+BT /F1 9 Tf 309 324 Td (R2) Tj ET
+1 g 302 295 36 16 re f
+0 g 0 G 0.7 w 302 295 36 16 re S
+BT /F1 9 Tf 309 300 Td (6.1) Tj ET
+1 g 302 271 36 16 re f
+0 g 0 G 0.7 w 302 271 36 16 re S
+BT /F1 9 Tf 309 276 Td (6.2) Tj ET
+1 g 302 247 36 16 re f
+0 g 0 G 0.7 w 302 247 36 16 re S
+BT /F1 9 Tf 309 252 Td (6.3) Tj ET
+1 g 302 223 36 16 re f
+0 g 0 G 0.7 w 302 223 36 16 re S
+BT /F1 9 Tf 309 228 Td (7.2) Tj ET
+1 g 302 199 36 16 re f
+0 g 0 G 0.7 w 302 199 36 16 re S
+BT /F1 9 Tf 309 204 Td (7.3) Tj ET
+1 g 302 175 36 16 re f
+0 g 0 G 0.7 w 302 175 36 16 re S
+BT /F1 9 Tf 309 180 Td (R3) Tj ET
+BT /F1 10 Tf 40 130 Td (Dark links: critical sequence. Thin grey links: other dependencies.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+7310
+%%EOF

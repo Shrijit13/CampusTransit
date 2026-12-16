@@ -1,0 +1,148 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 3458 >>
+stream
+BT /F1 17 Tf 40 795 Td (CampusTransit - Calculated Gantt chart) Tj ET
+BT /F1 10 Tf 40 776 Td (PERT planning output; not a native ProjectLibre export.) Tj ET
+BT /F1 10 Tf 40 759 Td (Start: 16 Dec 2026 | 47.67 working days | 8 hours/day) Tj ET
+0.8 G 0.4 w
+230 168 m 230 732 l S
+0 G
+BT /F1 8 Tf 226 740 Td (0) Tj ET
+0.8 G 0.4 w
+262.5 168 m 262.5 732 l S
+0 G
+BT /F1 8 Tf 258.5 740 Td (5) Tj ET
+0.8 G 0.4 w
+295 168 m 295 732 l S
+0 G
+BT /F1 8 Tf 291 740 Td (10) Tj ET
+0.8 G 0.4 w
+327.5 168 m 327.5 732 l S
+0 G
+BT /F1 8 Tf 323.5 740 Td (15) Tj ET
+0.8 G 0.4 w
+360 168 m 360 732 l S
+0 G
+BT /F1 8 Tf 356 740 Td (20) Tj ET
+0.8 G 0.4 w
+392.5 168 m 392.5 732 l S
+0 G
+BT /F1 8 Tf 388.5 740 Td (25) Tj ET
+0.8 G 0.4 w
+425 168 m 425 732 l S
+0 G
+BT /F1 8 Tf 421 740 Td (30) Tj ET
+0.8 G 0.4 w
+457.5 168 m 457.5 732 l S
+0 G
+BT /F1 8 Tf 453.5 740 Td (35) Tj ET
+0.8 G 0.4 w
+490 168 m 490 732 l S
+0 G
+BT /F1 8 Tf 486 740 Td (40) Tj ET
+0.8 G 0.4 w
+522.5 168 m 522.5 732 l S
+0 G
+BT /F1 8 Tf 518.5 740 Td (45) Tj ET
+0.8 G 0.4 w
+555 168 m 555 732 l S
+0 G
+BT /F1 8 Tf 551 740 Td (50) Tj ET
+BT /F1 9 Tf 40 720 Td (1.1 Requirements) Tj ET
+0 g 230.00 717 13.00 11 re f
+0 g
+BT /F1 9 Tf 40 697 Td (1.2 UI prototyping) Tj ET
+0.65 g 243.00 694 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 674 Td (1.3 Sprint planning and records) Tj ET
+0.65 g 243.00 671 13.00 11 re f
+0 g
+BT /F1 9 Tf 40 651 Td (7.1 Database and hosting setup) Tj ET
+0 g 243.00 648 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 628 Td (5.2 User roles and access) Tj ET
+0 g 263.58 625 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 605 Td (5.1 Route and schedule control) Tj ET
+0 g 284.17 602 26.00 11 re f
+0 g
+BT /F1 9 Tf 40 582 Td (2.1 Login and dashboard) Tj ET
+0.65 g 284.17 579 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 559 Td (2.2 Routes and stops) Tj ET
+0.65 g 310.17 556 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 536 Td (3.1 Trip management) Tj ET
+0 g 310.17 533 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 513 Td (3.2 GPS updates) Tj ET
+0 g 330.75 510 33.58 11 re f
+0 g
+BT /F1 9 Tf 40 490 Td (3.3 Location validation) Tj ET
+0 g 364.33 487 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 467 Td (R1 Sprint 1 review) Tj ET
+383.83333333333337 475 m 388.83333333333337 470 l 383.83333333333337 465 l 378.83333333333337 470 l h f
+BT /F1 9 Tf 40 444 Td (2.3 Shuttle map and ETA) Tj ET
+0 g 383.83 441 28.17 11 re f
+0 g
+BT /F1 9 Tf 40 421 Td (4.3 Pass management) Tj ET
+0.65 g 383.83 418 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 398 Td (4.1 Digital bus pass) Tj ET
+0 g 412.00 395 21.67 11 re f
+0 g
+BT /F1 9 Tf 40 375 Td (4.2 Pass verification) Tj ET
+0.65 g 404.42 372 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 352 Td (5.3 Shuttle notifications) Tj ET
+0.65 g 383.83 349 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 329 Td (R2 Sprint 2 review) Tj ET
+433.66666666666663 337 m 438.66666666666663 332 l 433.66666666666663 327 l 428.66666666666663 332 l h f
+BT /F1 9 Tf 40 306 Td (6.1 Functional testing) Tj ET
+0 g 433.67 303 26.00 11 re f
+0 g
+BT /F1 9 Tf 40 283 Td (6.2 Integration testing) Tj ET
+0 g 459.67 280 20.58 11 re f
+0 g
+BT /F1 9 Tf 40 260 Td (6.3 Security and GPS testing) Tj ET
+0 g 480.25 257 26.00 11 re f
+0 g
+BT /F1 9 Tf 40 237 Td (7.2 Deployment verification) Tj ET
+0 g 506.25 234 19.50 11 re f
+0 g
+BT /F1 9 Tf 40 214 Td (7.3 Final documentation) Tj ET
+0 g 525.75 211 14.08 11 re f
+0 g
+BT /F1 9 Tf 40 191 Td (R3 Sprint 3 review) Tj ET
+539.8333333333333 199 m 544.8333333333333 194 l 539.8333333333333 189 l 534.8333333333333 194 l h f
+BT /F1 10 Tf 40 140 Td (Black: critical | Grey: noncritical | Diamond: review milestone) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3820
+%%EOF
