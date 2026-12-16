@@ -1,6 +1,6 @@
 # Experiment 2: Work breakdown structure and estimation
 
-Date: 16 December 2026. CampusTransit, Scrum with initial prototyping. Proposed owners and estimates require team confirmation.
+Date: 16 December 2026. CampusTransit, Scrum with initial prototyping. Individual submission. A–D identify roles used for estimation.
 
 ## Aim
 
@@ -106,7 +106,7 @@ Four WBS views, dictionary, COCOMO and PERT, resource-ordered schedule.
 
 5 KLOC assumed: 13.0056 person-months; 6.6269 months; 1.9625 average FTE. At INR 30,000/month: INR 390,167. PERT = (O+4M+P)/6. See work-packages.csv.
 
-## Schedule
+## Parallel planning example (four hypothetical resources)
 
 47.67 working days, 68 person-days. No owner overlap; critical path 1.1 -> 7.1 -> 5.2 -> 5.1 -> 3.1 -> 3.2 -> 3.3 -> R1 -> 2.3 -> 4.1 -> R2 -> 6.1 -> 6.2 -> 6.3 -> 7.2 -> 7.3 -> R3. Start 16 Dec 2026; Mon–Fri, 8 h/day, no holidays. Sprint reviews are zero-duration milestones.
 
@@ -114,6 +114,12 @@ Four WBS views, dictionary, COCOMO and PERT, resource-ordered schedule.
 
 All 21 work packages occur exactly once per view; original ten backlog stories are represented. [Issues](https://github.com/Shrijit13/CampusTransit/issues).
 
+## ProjectLibre 1.9.8 — individual baseline
+
+Open [CampusTransit-Solo.pod](CampusTransit-Solo.pod) for the assessed schedule. [Gantt export](ProjectLibre-Gantt.pdf) · [Histogram excerpt](histogram.png) · [Reopened task data](Solo-verification.csv) · [Import source](CampusTransit-Solo.xml).
+
+One person performs all 21 work packages at 100% capacity for eight hours per weekday, with no holidays. The process view separates management into planning and closure. WBS codes identify the product packages. The original product grouping caused ProjectLibre to omit links during import. Ordering tasks by process and adding sequencing links avoids concurrent assignments. All 50 finish-to-start links and baseline dates were checked after reopening. The serial path is critical throughout. Total effort is 544 hours over 68 working days from 16 December 2026 through 19 March 2027. Reviews fall on 2 February, 25 February and 19 March. The four-role XML and charts are calculation references only.
+
 ## AI and tool verification
 
-AI assisted drafts; team must create/review its own models and validate in named tools. The formula-backed XLSX workbook, import XML and calculated PDF charts are committed alongside the WBS views. Native ProjectLibre POD, baseline, resource histogram and verified exports, teammate review and final tags still pending.
+ChatGPT assisted with drafting, modelling, calculations, schedule correction, ProjectLibre operation and repository checks. The solo plan supersedes the parallel estimate for actual staffing. The author must validate the models and explain the assumptions. [PR #12](https://github.com/Shrijit13/CampusTransit/pull/12) awaits independent review. Reserve exp2-final for the approved integration.
