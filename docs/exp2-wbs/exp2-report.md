@@ -116,4 +116,4 @@ All 21 work packages occur exactly once per view; original ten backlog stories a
 
 ## AI and tool verification
 
-AI assisted drafts; team must create/review its own models and validate in named tools. XLSX, ProjectLibre import XML and charts are supplied in the local assessment package; native POD, baseline, verified ProjectLibre exports, teammate review and final tags still pending.
+AI assisted drafts; team must create/review its own models and validate in named tools. The formula-backed XLSX workbook, import XML and calculated PDF charts are committed alongside the WBS views. Native ProjectLibre POD, baseline, resource histogram and verified exports, teammate review and final tags still pending.
