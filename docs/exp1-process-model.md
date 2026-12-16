@@ -3,7 +3,7 @@
 Date: 9 December 2026
 
 ## 1. Project title, team members and roles
-CampusTransit — Campus Shuttle Tracking and Bus Pass System (Project 7). Team members and rotating roles: to be confirmed by team. Registration numbers omitted from public repository for privacy.
+CampusTransit — Campus Shuttle Tracking and Bus Pass System (Project 7). Individual submission by Shrijit13. Product ownership, design, quality control and repository administration are responsibilities of the same student. Registration numbers omitted from public repository for privacy.
 
 ## 2. Project description
 CampusTransit helps students locate campus shuttles, view routes and arrival estimates, and use digital bus passes. Drivers share trip and GPS updates; transport officers manage routes and verify passes; administrators manage access. A GPS device or driver smartphone is the external location source. Live location is the principal design challenge.
@@ -44,4 +44,10 @@ Each lab experiment is a sprint, as prescribed by the manual. Use sprint plannin
 Scope creep: prioritize backlog. GPS errors: test stale and inaccurate readings. Documentation drift: update models each sprint. Limited user access: use simulated GPS and seek consent for feedback.
 
 ## AI-use declaration
-ChatGPT was asked to recommend a project/process model and prepare a draft report and backlog. Team must verify ratings, revise wording, document accepted/corrected suggestions, and create its own models before submission.
+ChatGPT was asked to recommend a project/process model and prepare a draft report and backlog. The matrix records the proposed comparison. A single student covers the planned roles. Independent review and confirmation of the solo assessment procedure remain open.
+
+
+## Repository and review
+[Backlog](product-backlog.md) · [Decision matrix](exp1-decision-matrix.xlsx) · [Pull request #1](https://github.com/Shrijit13/CampusTransit/pull/1)
+
+The expected tag is `exp1-final` after approved integration. The original four-person suitability criterion is a classroom planning assumption.
